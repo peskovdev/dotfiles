@@ -93,12 +93,13 @@ prepend_keymap = [
 	{ on = [ "a", "t" ], run = "shell 'set --; for f in %s; do set -- \"${@}\" \"${f##*/}\"; done; tar -czvf \"$(basename %h).tar.gz\" \"${@}\"' --block", desc = "Tar.gz selected" },
 
 	# Поиск / фильтр
-	{ on = "/",          run = "find --smart",            desc = "Find next" },
-	{ on = "f",          run = "filter --smart",          desc = "Filter" },
+	{ on = "/",          run = "plugin cancel-input find",   desc = "Find next" },
+	{ on = "f",          run = "plugin cancel-input find",   desc = "Find next" },
+	{ on = "F",          run = "plugin cancel-input filter", desc = "Filter" },
 	{ on = "n",          run = "find_arrow",              desc = "Next match" },
 	{ on = "N",          run = "find_arrow --previous",   desc = "Previous match" },
-	{ on = [ "z", "f" ], run = "filter --smart",          desc = "Filter" },
-	{ on = [ "z", "z" ], run = "filter --smart",          desc = "Filter" },
+	{ on = [ "z", "f" ], run = "plugin cancel-input filter", desc = "Filter" },
+	{ on = [ "z", "z" ], run = "plugin cancel-input filter", desc = "Filter" },
 	{ on = [ "z", "h" ], run = "hidden toggle",           desc = "Toggle hidden" },
 	{ on = "<C-h>",      run = "hidden toggle",           desc = "Toggle hidden" },
 	{ on = "<Backspace>", run = "hidden toggle",          desc = "Toggle hidden" },
@@ -157,4 +158,13 @@ prepend_keymap = [
 	{ on = [ "g", "u", "p" ], run = "cd ~/Pictures",         desc = "~/Pictures" },
 	{ on = [ "g", "u", "w" ], run = "cd ~/Pictures/wallpapers", desc = "~/Pictures/wallpapers" },
 	{ on = [ "g", "u", "s" ], run = "cd ~/Pictures/silicon", desc = "~/Pictures/silicon" },
+]
+
+# Поле ввода (фильтр, поиск, rename, shell…): без vim normal mode.
+# Esc сразу отменяет ввод (по умолчанию уходит в normal mode). Фильтр/поиск при
+# этом откатывает plugins/cancel-input.yazi, через который они открываются.
+[input]
+prepend_keymap = [
+	{ on = "<Esc>", run = "close", desc = "Cancel input" },
+	{ on = "<C-[>", run = "close", desc = "Cancel input" },
 ]
