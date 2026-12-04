@@ -138,7 +138,13 @@ alias ydplw='yt-dlp -f worst --merge-output-format mp4 --yes-playlist'
 # Download playlist best
 alias ydplb='yt-dlp -f best --merge-output-format mp4 --yes-playlist'
 alias ydplm='yt-dlp -x --audio-format mp3 --audio-quality 0 --yes-playlist'
-alias rr='. ranger'
+fm() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+}
 
 # alias srf='systemctl restart vsftpd'
 # alias srs='systemctl restart sshd'
