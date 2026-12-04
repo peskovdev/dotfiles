@@ -3,6 +3,8 @@ let mapleader = ","
 let localleader=","
 
 """ Plugins  --------------------------------
+set number relativenumber
+
 set surround
 set multiple-cursors
 set commentary
