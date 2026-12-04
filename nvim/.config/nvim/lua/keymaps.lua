@@ -5,25 +5,13 @@ local default_opts = {noremap = true, silent = true}
 
 -- System clipboard --
 -- yank to system
-map('n', 'y', '"+y', noremap)
-map('n', 'Y', '"+Y', noremap)
-map('v', 'y', '"+y', noremap)
-map('v', 'Y', '"+Y', noremap)
+vim.opt.clipboard = "unnamedplus"
 
--- cut
-map('n', 'd', '"+d', noremap)
-map('n', 'D', '"+D', noremap)
-map('v', 'd', '"+d', noremap)
-map('v', 'D', '"+D', noremap)
-map('n', 'x', '"+x', noremap)
-map('v', 'x', '"+x', noremap)
 -- paste from system clipboard
 vim.o.timeoutlen = 10000 -- timeout need for waiting for continue of p-commands
 -- <Nop>: after timeout do nothing
 map('n', 'p', '<Nop>', noremap)
 map('n', 'pi', '<Nop>', noremap)
-map('n', 'pp', '"+p', noremap)
-map('n', 'pP', '"+P', noremap)
 map('n', 'piw', 'ciw<C-r>+<Esc>', noremap)
 map('n', 'piW', 'ciW<C-r>+<Esc>', noremap)
 map('n', 'pi(', 'ci(<C-r>+<Esc>', noremap)
@@ -37,8 +25,6 @@ map('n', 'pi>', 'ci`<C-r>+<Esc>', noremap)
 map('n', 'pi`', 'ci`<C-r>+<Esc>', noremap)
 map('n', 'pi"', 'ci"<C-r>+<Esc>', noremap)
 map('n', 'pi\'', 'ci\'<C-r>+<Esc>', noremap)
-map('v', 'p', '"+p', noremap)
-map('v', 'P', '"+P', noremap)
 
 -- paste from local clipboard
 map('n', '<leader>p', 'p', noremap)
@@ -46,7 +32,7 @@ map('v', '<leader>p', 'p', noremap)
 map('n', '<leader>P', 'P', noremap)
 map('v', '<leader>P', 'P', noremap)
 
-map('n', '<leader>dD', '<esc>gg"+dGi', noremap)
+map('n', '<leader>dD', '<esc>ggdGi', noremap)
 map('n', 'dD', '<esc>ggdGi', noremap)
 
 -- Super-puper insert mode
@@ -61,7 +47,7 @@ map('i', '<A-;>', '<Backspace>', default_opts)
 map('i', '<A-p>', '<Delete>', default_opts)
 map('i', "<A-'>", '<Delete>', default_opts)
 -- paste & undo
-map('i', '<c-v>', '<esc>"+pa', default_opts)
+map('i', '<c-v>', '<esc>pa', default_opts)
 map('i', '<c-z>', '<esc>ua', default_opts)
 
 -- clear last search highlight

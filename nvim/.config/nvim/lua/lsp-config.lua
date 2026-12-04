@@ -59,15 +59,14 @@ local servers = {
     --   "authorize.go")(fname)
     -- end,
 
-    settings = {
-      directoryFilters = {'-', '+psp', '+trust'},
-      gopls = {
-        expandWorkspaceToModule = false,
-        hints = {
-          parameterNames = true,
-        },
-      },
-    },
+    -- settings = {
+    --   directoryFilters = {'-', '+psp', '+trust'},
+    --   gopls = {
+    --     hints = {
+    --       parameterNames = true,
+    --     },
+    --   },
+    -- },
   },
   -- js
   -- tsserver = {},
@@ -120,8 +119,8 @@ require("mason-lspconfig").setup_handlers {
   function(server_name)
     require('lspconfig')[server_name].setup {
       on_attach = on_attach,
-      cmd = servers[server_name]["cmd"],
-      settings = servers[server_name]["settings"],
+      -- cmd = servers[server_name]["cmd"],
+      -- settings = servers[server_name]["settings"],
     }
   end,
 }
